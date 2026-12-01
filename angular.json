@@ -31,8 +31,13 @@
               }
             ],
             "styles": [
-              "theme-colors.scss",
+              "node_modules/medium-editor/dist/css/themes/default.css",
+              "node_modules/medium-editor/dist/css/medium-editor.css",
+              "src/_theme-colors.scss",
               "src/styles.scss"
+            ],
+            "scripts": [
+              "node_modules/medium-editor/dist/js/medium-editor.min.js"
             ]
           },
           "configurations": {
@@ -61,6 +66,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4500
+          },
           "configurations": {
             "production": {
               "buildTarget": "my-diary-for-everyone-project:build:production"

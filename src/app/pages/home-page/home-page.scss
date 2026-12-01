@@ -1,0 +1,25 @@
+.diary-layout {
+  height: 100vh;
+  background: #F3F3F3;
+
+  mat-drawer {
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  }
+
+  .side-menu-title {
+    font-family: 'Caveat';
+    text-align: center;
+    font-size: 36px;
+    line-height: 28px;
+    margin: 14px;
+  }
+
+  .content-header {
+    display: flex;
+    justify-content: end;
+
+    .write-diary-button {
+      
+    }
+  }
+}
