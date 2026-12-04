@@ -12,6 +12,11 @@ export class WriteDiary implements AfterViewInit {
   editor: any;
 
   ngAfterViewInit() {
-    this.editor = new MediumEditor('.editable');
+    this.editor = new MediumEditor('.editable', {
+      placeholder: {
+        text: 'Title',
+        hideOnClick: true
+      }
+    });
   }
 }
