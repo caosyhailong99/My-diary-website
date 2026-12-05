@@ -1,6 +1,7 @@
-import { AfterViewInit, Component } from '@angular/core';
+import { AfterViewInit, Component, inject } from '@angular/core';
 import { BlankPageHeader } from '../components/blank-page-header/blank-page-header';
 import MediumEditor from 'medium-editor';
+import { DiaryPostService } from '../services/diary-post.service';
 
 @Component({
   imports: [BlankPageHeader],
@@ -9,13 +10,37 @@ import MediumEditor from 'medium-editor';
   templateUrl: './write-diary.html',
 })
 export class WriteDiary implements AfterViewInit {
-  editor: any;
+  private diaryPostService = inject(DiaryPostService);
+
+  titleEditor: any;
+  contentEditor: any;
 
   ngAfterViewInit() {
-    this.editor = new MediumEditor('.editable', {
+    this.titleEditor = new MediumEditor('.title-editor', {
       placeholder: {
         text: 'Title',
         hideOnClick: true
+      }
+    });
+    this.contentEditor = new MediumEditor('.content-editor', {
+      placeholder: {
+        text: 'Tell your story...',
+        hideOnClick: true
+      }
+    });
+  }
+
+  handlerPublishPost() {
+    const payload = {
+      title: this.titleEditor.getContent(),
+      content: this.contentEditor.getContent()
+    };
+    this.diaryPostService.createPost(payload).subscribe({
+      next: () => {
+        console.log('Post created successfully');
+      },
+      error: (err) => {
+        console.error('Error creating post', err);
       }
     });
   }

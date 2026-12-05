@@ -1,0 +1,39 @@
+.post-list-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+
+  .diary-post {
+    width: 300px;
+    height: 200px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  mat-card-header {
+    display: block;
+  }
+
+  mat-card-title,
+  .post-content {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  mat-card-title {
+    -webkit-line-clamp: 1;
+  }
+
+  mat-card-content {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .post-content {
+    -webkit-line-clamp: 5;
+  }
+}

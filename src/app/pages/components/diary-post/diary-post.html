@@ -1,0 +1,12 @@
+<div class="post-list-wrapper">
+  @for(post of diaryPosts(); track post.id) {
+    <mat-card class="diary-post" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title #title [innerHTML]="post.title" [matTooltip]="title.innerText || title.textContent || ''"></mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div #content class="post-content" [innerHTML]="post.content" [matTooltip]="content.innerText || content.textContent || ''"></div>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

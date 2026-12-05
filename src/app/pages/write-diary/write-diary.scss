@@ -1,12 +1,21 @@
 :host ::ng-deep {
-  .editable {
+  .title-editor, .content-editor {
+    min-height: 52px;
     margin: 0 480px;
     font-size: 42px;
-    min-height: 52px;
+    line-height: 52px;
+    outline: none;
   
+    p {
+      margin: 0;
+    }
+
     &.medium-editor-placeholder:after {
       margin: unset;
-      top: 16px;
     }
+  }
+
+  .content-editor {
+    font-size: 21px;
   }
 }
