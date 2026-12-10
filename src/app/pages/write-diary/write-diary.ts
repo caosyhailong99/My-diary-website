@@ -2,6 +2,7 @@ import { AfterViewInit, Component, inject } from '@angular/core';
 import { BlankPageHeader } from '../components/blank-page-header/blank-page-header';
 import MediumEditor from 'medium-editor';
 import { DiaryPostService } from '../services/diary-post.service';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [BlankPageHeader],
@@ -11,6 +12,7 @@ import { DiaryPostService } from '../services/diary-post.service';
 })
 export class WriteDiary implements AfterViewInit {
   private diaryPostService = inject(DiaryPostService);
+  private router = inject(Router);
 
   titleEditor: any;
   contentEditor: any;
@@ -38,6 +40,7 @@ export class WriteDiary implements AfterViewInit {
     this.diaryPostService.createPost(payload).subscribe({
       next: () => {
         console.log('Post created successfully');
+        this.router.navigate(['/home']);
       },
       error: (err) => {
         console.error('Error creating post', err);
