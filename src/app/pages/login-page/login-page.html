@@ -1,0 +1,22 @@
+<div class="login-wrapper">
+  <div class="login-form">
+    <p>Welcome back!</p>
+    <form>
+      <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input type="email" matInput placeholder="Enter your email address" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Password</mat-label>
+        <input type="password" matInput placeholder="Enter your password" />
+      </mat-form-field>
+      <a>Forgot your password?</a>
+      <button type="submit" mat-raised-button (click)="onSubmit($event)">Login</button>
+    </form>
+    <p>or</p>
+    <button mat-raised-button color="primary">Sign up with Google</button>
+    <p>Don't have an account?</p>
+    <button mat-raised-button color="accent">Sign up</button>
+  </div>
+  <div class="image-background"></div>
+</div>
