@@ -1,8 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { AuthService } from '../services/auth.service';
 import { email, form, required, submit } from '@angular/forms/signals';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { HttpClient } from '@angular/common/http';
+import { RouterModule } from '@angular/router';
 
 interface LoginData {
   email: string;
@@ -10,12 +13,15 @@ interface LoginData {
 }
 
 @Component({
-  imports: [MatFormFieldModule, MatInputModule, MatButtonModule],
+  imports: [MatFormFieldModule, MatInputModule, MatButtonModule, RouterModule],
   selector: 'app-login-page',
-  styleUrl: './login-page.scss',
+  styleUrls: ['./login-page.scss'],
   templateUrl: './login-page.html',
 })
 export class LoginPage {
+  private http = inject(HttpClient);
+  private authService = inject(AuthService);
+
   loginModel = signal<LoginData>({
     email: '',
     password: '',
@@ -28,13 +34,11 @@ export class LoginPage {
 
   onSubmit(event: Event) {
     event.preventDefault();
-    submit(this.loginForm, {
-      action: async () => {
-        const credentials = this.loginModel();
-        // In a real app, this would be async:
-        // await this.authService.login(credentials);
-        console.log('Logging in with:', credentials);
-      },
+    const credentials = this.loginModel();
+    // In a real app, this would be async:
+    this.authService.login(credentials).subscribe(res => {
+      console.log('Login response:', res);
     });
+    console.log('Logging in with:', credentials);
   }
 }

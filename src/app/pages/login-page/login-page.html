@@ -1,6 +1,6 @@
 <div class="login-wrapper">
   <div class="login-form">
-    <p>Welcome back!</p>
+    <p class="login-welcome">Welcome back!</p>
     <form>
       <mat-form-field>
         <mat-label>Email</mat-label>
@@ -10,13 +10,16 @@
         <mat-label>Password</mat-label>
         <input type="password" matInput placeholder="Enter your password" />
       </mat-form-field>
-      <a>Forgot your password?</a>
-      <button type="submit" mat-raised-button (click)="onSubmit($event)">Login</button>
+      <a [routerLink]="['/forgot-password']" class="forgot-password-ref">Forgot your password?</a>
+      <button class="login-button" type="submit" mat-raised-button (click)="onSubmit($event)">Login</button>
     </form>
-    <p>or</p>
-    <button mat-raised-button color="primary">Sign up with Google</button>
-    <p>Don't have an account?</p>
-    <button mat-raised-button color="accent">Sign up</button>
+    <p class="or-text">or</p>
+    <button class="google-login-button" matButton="outlined" color="primary">
+      <img width="24" src="images/google-icon.svg" />
+      <span>Login with Google</span>
+    </button>
+    <p class="no-account-text">Don't have an account?</p>
+    <button class="create-account-button" mat-raised-button color="accent">Create account</button>
   </div>
   <div class="image-background"></div>
 </div>
